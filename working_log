@@ -1,0 +1,784 @@
+
+root@am64xx-evm:~# dmesg
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.000000] Linux version 6.18.0-rc1-00216-g170ea4f2f253 (vkumar@ti-am64x-sdk) (aarch64-oe-linux-gcc (GCC) 13.3.0, GNU ld (GNU Binutils) 2.42.0.20240723) #35 SMP PREEMPT Mon Oct 27 12:12:41 IST 2025
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] Machine model: Texas Instruments AM642 EVM
+[    0.000000] earlycon: ns16550a0 at MMIO32 0x0000000002800000 (options '')
+[    0.000000] printk: legacy bootconsole [ns16550a0] enabled
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: 0x000000009e800000..0x000000009fffffff (24576 KiB) nomap non-reusable optee@9e800000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a0000000, size 1 MiB
+[    0.000000] OF: reserved mem: initialized node r5f-dma-memory@a0000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a0000000..0x00000000a00fffff (1024 KiB) nomap non-reusable r5f-dma-memory@a0000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a0100000, size 15 MiB
+[    0.000000] OF: reserved mem: initialized node r5f-memory@a0100000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a0100000..0x00000000a0ffffff (15360 KiB) nomap non-reusable r5f-memory@a0100000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a1000000, size 1 MiB
+[    0.000000] OF: reserved mem: initialized node r5f-dma-memory@a1000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a1000000..0x00000000a10fffff (1024 KiB) nomap non-reusable r5f-dma-memory@a1000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a1100000, size 15 MiB
+[    0.000000] OF: reserved mem: initialized node r5f-memory@a1100000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a1100000..0x00000000a1ffffff (15360 KiB) nomap non-reusable r5f-memory@a1100000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a2000000, size 1 MiB
+[    0.000000] OF: reserved mem: initialized node r5f-dma-memory@a2000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a2000000..0x00000000a20fffff (1024 KiB) nomap non-reusable r5f-dma-memory@a2000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a2100000, size 15 MiB
+[    0.000000] OF: reserved mem: initialized node r5f-memory@a2100000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a2100000..0x00000000a2ffffff (15360 KiB) nomap non-reusable r5f-memory@a2100000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a3000000, size 1 MiB
+[    0.000000] OF: reserved mem: initialized node r5f-dma-memory@a3000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a3000000..0x00000000a30fffff (1024 KiB) nomap non-reusable r5f-dma-memory@a3000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a3100000, size 15 MiB
+[    0.000000] OF: reserved mem: initialized node r5f-memory@a3100000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a3100000..0x00000000a3ffffff (15360 KiB) nomap non-reusable r5f-memory@a3100000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a4000000, size 1 MiB
+[    0.000000] OF: reserved mem: initialized node m4f-dma-memory@a4000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a4000000..0x00000000a40fffff (1024 KiB) nomap non-reusable m4f-dma-memory@a4000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a4100000, size 15 MiB
+[    0.000000] OF: reserved mem: initialized node m4f-memory@a4100000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a4100000..0x00000000a4ffffff (15360 KiB) nomap non-reusable m4f-memory@a4100000
+[    0.000000] OF: reserved mem: 0x00000000a5000000..0x00000000a57fffff (8192 KiB) nomap non-reusable ipc-memories@a5000000
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000080000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x000000009e7fffff]
+[    0.000000]   node   0: [mem 0x000000009e800000-0x00000000a57fffff]
+[    0.000000]   node   0: [mem 0x00000000a5800000-0x00000000ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x00000000ffffffff]
+[    0.000000] cma: Reserved 32 MiB at 0x00000000fba00000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.2
+[    0.000000] percpu: Embedded 31 pages/cpu s90008 r8192 d28776 u126976
+[    0.000000] pcpu-alloc: s90008 r8192 d28776 u126976 alloc=31*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: detected: ARM erratum 845719
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyS2,115200n8 earlycon=ns16550a,mmio32,0x02800000 dyndbg=file drivers/pci/*.c +p root=PARTUUID=3a4a99a8-02 rw rootfstype=ext4 rootwait
+[    0.000000] Unknown kernel command line parameters "+p", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 2MB
+[    0.000000] software IO TLB: area num 2.
+[    0.000000] software IO TLB: mapped [mem 0x00000000fb600000-0x00000000fb800000] (2MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 524288
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] stackdepot: allocating hash table via alloc_large_system_hash
+[    0.000000] stackdepot hash table entries: 131072 (order: 9, 2097152 bytes, linear)
+[    0.000000] stackdepot: allocating space for 8192 stack pools via memblock
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] ftrace: allocating 51099 entries in 200 pages
+[    0.000000] ftrace: allocated 200 pages with 3 groups
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu:     RCU event tracing is enabled.
+[    0.000000] rcu:     RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=2.
+[    0.000000]  Trampoline variant of Tasks RCU enabled.
+[    0.000000]  Rude variant of Tasks RCU enabled.
+[    0.000000]  Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 256 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=1
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000001840000
+[    0.000000] ITS [mem 0x01820000-0x0182ffff]
+[    0.000000] GIC: enabling workaround for ITS: Socionext Synquacer pre-ITS
+[    0.000000] ITS@0x0000000001820000: Devices Table too large, reduce ids 20->19
+[    0.000000] ITS@0x0000000001820000: allocated 524288 Devices @80800000 (flat, esz 8, psz 64K, shr 0)
+[    0.000000] ITS: using cache flushing for cmd queue
+[    0.000000] GICv3: using LPI property table @0x00000000802b0000
+[    0.000000] GIC: using cache flushing for LPI property table
+[    0.000000] GICv3: CPU0: using allocated LPI pending table @0x00000000802c0000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer running at 200.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x3ffffffffffffff max_cycles: 0x2e2049d3e8, max_idle_ns: 440795210634 ns
+[    0.000001] sched_clock: 58 bits at 200MHz, resolution 5ns, wraps every 4398046511102ns
+[    0.009128] Console: colour dummy device 80x25
+[    0.013795] Calibrating delay loop (skipped), value calculated using timer frequency.. 400.00 BogoMIPS (lpj=800000)
+[    0.024482] pid_max: default: 32768 minimum: 301
+[    0.029531] LSM: initializing lsm=capability,selinux
+[    0.034721] SELinux:  Initializing.
+[    0.039341] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.046957] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.060638] rcu: Hierarchical SRCU implementation.
+[    0.065633] rcu:     Max phase no-delay instances is 1000.
+[    0.071617] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.082755] dyndbg: bad flag-op f, at start of file
+[    0.088041] dyndbg: flags parse failed
+[    0.092381] EFI services will not be available.
+[    0.097705] smp: Bringing up secondary CPUs ...
+[    0.112094] Detected VIPT I-cache on CPU1
+[    0.112254] GICv3: CPU1: found redistributor 1 region 0:0x0000000001860000
+[    0.112276] GICv3: CPU1: using allocated LPI pending table @0x00000000802d0000
+[    0.112348] CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+[    0.112643] smp: Brought up 1 node, 2 CPUs
+[    0.142064] SMP: Total of 2 processors activated.
+[    0.146877] CPU: All CPU(s) started at EL2
+[    0.151094] CPU features: detected: 32-bit EL0 Support
+[    0.156355] CPU features: detected: CRC32 instructions
+[    0.161623] CPU features: detected: PMUv3
+[    0.165774] alternatives: applying system-wide alternatives
+[    0.172951] Memory: 1860500K/2097152K available (15744K kernel code, 2564K rwdata, 6176K rodata, 6080K init, 3305K bss, 193360K reserved, 32768K cma-reserved)
+[    0.189542] devtmpfs: initialized
+[    0.239062] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.249264] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.256907] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.266709] 24240 pages in range for non-PLT usage
+[    0.266744] 515760 pages in range for PLT usage
+[    0.272483] pinctrl core: initialized pinctrl subsystem
+
+[    0.285693] *************************************************************
+[    0.292666] **     NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE    **
+[    0.299613] **                                                         **
+[    0.306555] **  IOMMU DebugFS SUPPORT HAS BEEN ENABLED IN THIS KERNEL  **
+[    0.313497] **                                                         **
+[    0.320436] ** This means that this kernel is built to expose internal **
+[    0.327376] ** IOMMU data structures, which may compromise security on **
+[    0.334318] ** your system.                                            **
+[    0.341256] **                                                         **
+[    0.348206] ** If you see this message and you are not debugging the   **
+[    0.355149] ** kernel, report this immediately to your vendor!         **
+[    0.362091] **                                                         **
+[    0.369031] **     NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE    **
+[    0.375970] *************************************************************
+[    0.383305] DMI not present or invalid.
+[    0.390715] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.399380] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    0.407559] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.416916] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.425376] audit: initializing netlink subsys (disabled)
+[    0.431535] audit: type=2000 audit(0.272:1): state=initialized audit_enabled=0 res=1
+[    0.433312] thermal_sys: Registered thermal governor 'step_wise'
+[    0.439478] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.445763] cpuidle: using governor menu
+[    0.457110] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.464178] ASID allocator initialised with 65536 entries
+[    0.478363] /bus@f4000/interrupt-controller@1800000: Fixed dependency cycle(s) with /bus@f4000/interrupt-controller@1800000
+[    0.516394] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.523574] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.530039] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.536982] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.543392] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.550331] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.556751] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.563691] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.580068] k3-chipinfo 43000014.chipid: Family:AM64X rev:SR2.0 JTAGID[0x1bb3802f] Detected
+[    0.592801] iommu: Default domain type: Translated
+[    0.599100] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.610089] SCSI subsystem initialized
+[    0.614725] libata version 3.00 loaded.
+[    0.615540] usbcore: registered new interface driver usbfs
+[    0.621570] usbcore: registered new interface driver hub
+[    0.627218] usbcore: registered new device driver usb
+[    0.633626] pps_core: LinuxPPS API ver. 1 registered
+[    0.638765] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.648156] PTP clock support registered
+[    0.652278] EDAC MC: Ver: 3.0.0
+[    0.656816] scmi_core: SCMI protocol bus registered
+[    0.663252] FPGA manager framework
+[    0.667268] Advanced Linux Sound Architecture Driver Initialized.
+[    0.676253] vgaarb: loaded
+[    0.680158] clocksource: Switched to clocksource arch_sys_counter
+[    0.688025] VFS: Disk quotas dquot_6.6.0
+[    0.692186] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.722230] NET: Registered PF_INET protocol family
+[    0.728101] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.739322] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.748173] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.756151] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.764408] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.772504] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.779640] UDP hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.786699] UDP-Lite hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.794537] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.802004] RPC: Registered named UNIX socket transport module.
+[    0.808163] RPC: Registered udp transport module.
+[    0.813000] RPC: Registered tcp transport module.
+[    0.817820] RPC: Registered tcp-with-tls transport module.
+[    0.823429] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.830074] NET: Registered PF_XDP protocol family
+[    0.835044] PCI: CLS 0 bytes, default 64
+[    0.842967] Initialise system trusted keyrings
+[    0.848363] workingset: timestamp_bits=46 max_order=19 bucket_order=0
+[    0.856611] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.863910] NFS: Registering the id_resolver key type
+[    0.869295] Key type id_resolver registered
+[    0.873604] Key type id_legacy registered
+[    0.877861] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.884732] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.961529] Key type asymmetric registered
+[    0.965787] Asymmetric key parser 'x509' registered
+[    0.971114] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 243)
+[    0.979249] io scheduler mq-deadline registered
+[    0.983963] io scheduler kyber registered
+[    0.988213] io scheduler bfq registered
+[    0.999376] pinctrl-single 4084000.pinctrl: 33 pins, size 132
+[    1.008470] pinctrl-single f4000.pinctrl: 180 pins, size 720
+[    1.019488] ledtrig-cpu: registered to indicate activity on CPUs
+[    1.043764] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    1.082850] loop: module loaded
+[    1.089663] megasas: 07.734.00.00-rc1
+[    1.106055] tun: Universal TUN/TAP device driver, 1.6
+[    1.114503] VFIO - User Level meta-driver version: 0.3
+[    1.123275] usbcore: registered new interface driver usb-storage
+[    1.131460] i2c_dev: i2c /dev entries driver
+[    1.138165] sdhci: Secure Digital Host Controller Interface driver
+[    1.144704] sdhci: Copyright(c) Pierre Ossman
+[    1.149892] sdhci-pltfm: SDHCI platform and OF driver helper
+[    1.157299] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    1.167115] usbcore: registered new interface driver usbhid
+[    1.172951] usbhid: USB HID core driver
+[    1.179880] hw perfevents: enabled with armv8_cortex_a53 PMU driver, 7 (0,8000003f) counters available
+[    1.190700] optee: probing for conduit method.
+[    1.195363] optee: revision 3.20 (000000008e74d476)
+[    1.212895] optee: dynamic shared memory is enabled
+[    1.224760] optee: initialized driver
+[    1.228343] random: crng init done
+[    1.233852] mmio-mux a40000.mux-controller: mux-reg-masks property missing or invalid: -22
+[    1.242428] mmio-mux a40000.mux-controller: probe with driver mmio-mux failed with error -22
+[    1.253901] Initializing XFRM netlink socket
+[    1.258462] NET: Registered PF_PACKET protocol family
+[    1.263942] Key type dns_resolver registered
+[    1.301521] registered taskstats version 1
+[    1.307793] Loading compiled-in X.509 certificates
+[    1.346724] kmemleak: Kernel memory leak detector initialized (mem pool available: 15793)
+[    1.348192] kmemleak: Automatic memory scanning thread started
+[    1.365307] ti-sci 44043000.system-controller: ABI: 3.1 (firmware rev 0x0009 '9.0.5--v09.00.05 (Kool Koala)')
+[    1.594338] pca953x 0-0038: supply vcc not found, using dummy regulator
+[    1.601853] pca953x 0-0038: using no AI
+[    1.622332] omap_i2c 20000000.i2c: bus 0 rev0.12 at 400 kHz
+[    1.632513] pca953x 1-0022: supply vcc not found, using dummy regulator
+[    1.639824] pca953x 1-0022: using AI
+[    1.658714] omap_i2c 20010000.i2c: bus 1 rev0.12 at 400 kHz
+[    1.665847] ti-sci-intr bus@f4000:interrupt-controller@a00000: Interrupt Router 3 domain created
+[    1.675671] ti-sci-inta 48000000.interrupt-controller: Interrupt Aggregator domain 28 created
+[    1.696772] ti-udma 485c0100.dma-controller: Number of rings: 68
+[    1.708042] ti-udma 485c0100.dma-controller: Channels: 24 (bchan: 12, tchan: 6, rchan: 6)
+[    1.721651] ti-udma 485c0000.dma-controller: Number of rings: 288
+[    1.760314] ti-udma 485c0000.dma-controller: Channels: 44 (tchan: 29, rchan: 15)
+[    1.778254] printk: legacy console [ttyS2] disabled
+[    1.785115] 2800000.serial: ttyS2 at MMIO 0x2800000 (irq = 310, base_baud = 3000000) is a 8250
+[    1.794185] printk: legacy console [ttyS2] enabled
+[    1.803911] printk: legacy bootconsole [ns16550a0] disabled
+[    1.824612] 2810000.serial: ttyS1 at MMIO 0x2810000 (irq = 311, base_baud = 3000000) is a 8250
+[    1.839253] spi-nor spi0.0: supply vcc not found, using dummy regulator
+[    1.849630] 7 fixed-partitions partitions found on MTD device fc40000.spi.0
+[    1.856736] Creating 7 MTD partitions on "fc40000.spi.0":
+[    1.862177] 0x000000000000-0x000000100000 : "ospi.tiboot3"
+[    1.877287] 0x000000100000-0x000000300000 : "ospi.tispl"
+[    1.887550] 0x000000300000-0x000000700000 : "ospi.u-boot"
+[    1.897687] 0x000000700000-0x000000740000 : "ospi.env"
+[    1.907568] 0x000000740000-0x000000780000 : "ospi.env.backup"
+[    1.918034] 0x000000800000-0x000003fc0000 : "ospi.rootfs"
+[    1.933286] 0x000003fc0000-0x000004000000 : "ospi.phypattern"
+[    1.949468] cadence-qspi fc40000.spi: Runtime PM usage count underflow!
+[    1.958029] am65-cpsw-nuss 8000000.ethernet: initializing am65 cpsw nuss version 0x6BA00903, cpsw version 0x6BA80903 Ports: 3 quirks:00000002
+[    1.971262] am65-cpsw-nuss 8000000.ethernet: RGMII mode without internal TX delay unsupported; please fix your Device Tree
+[    1.982703] am65-cpsw-nuss 8000000.ethernet: RGMII mode without internal TX delay unsupported; please fix your Device Tree
+[    1.995256] davinci_mdio 8000f00.mdio: Configuring MDIO in manual mode
+[    2.036179] davinci_mdio 8000f00.mdio: davinci mdio revision 9.7, bus freq 1000000
+[    2.047024] davinci_mdio 8000f00.mdio: phy[0]: device 8000f00.mdio:00, driver TI DP83867
+[    2.055749] am65-cpsw-nuss 8000000.ethernet: initialized cpsw ale version 1.4
+[    2.062960] am65-cpsw-nuss 8000000.ethernet: ALE Table size 512, Policers 32
+[    2.072723] am65-cpsw-nuss 8000000.ethernet: CPTS ver 0x4e8a010c, freq:500000000, add_val:1 pps:1
+[    2.103611] am65-cpsw-nuss 8000000.ethernet: set new flow-id-base 16
+[    2.123842] am65-cpts 39000000.cpts: CPTS ver 0x4e8a010c, freq:500000000, add_val:1 pps:1
+[    2.138968] mmc0: CQHCI version 5.10
+[    2.173373] j721e-pcie f102000.pcie: host bridge /bus@f4000/pcie@f102000 ranges:
+[    2.181373] j721e-pcie f102000.pcie: Parsing ranges property...
+[    2.181429] j721e-pcie f102000.pcie:       IO 0x0068001000..0x0068010fff -> 0x0068001000
+[    2.189828] j721e-pcie f102000.pcie:      MEM 0x0068011000..0x006fffffff -> 0x0068011000
+[    2.198177] mmc0: SDHCI controller on fa10000.mmc [fa10000.mmc] using ADMA 64-bit
+[    2.205837] j721e-pcie f102000.pcie: Parsing dma-ranges property...
+[    2.205870] j721e-pcie f102000.pcie:   IB MEM 0x0000000000..0x0fffffffff -> 0x0000000000
+[    2.299539] mmc0: Command Queue Engine enabled
+[    2.304165] mmc0: new HS200 MMC card at address 0001
+[    2.311163] mmcblk0: mmc0:0001 S0J56X 14.8 GiB
+[    2.320900] mmcblk0boot0: mmc0:0001 S0J56X 31.5 MiB
+[    2.331452] mmcblk0boot1: mmc0:0001 S0J56X 31.5 MiB
+[    2.341458] mmcblk0rpmb: mmc0:0001 S0J56X 4.00 MiB, chardev (238:0)
+[    3.326935] j721e-pcie f102000.pcie: PCIe link never came up
+[    3.327905] j721e-pcie f102000.pcie: PCI host bridge to bus 0000:00
+[    3.334345] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    3.339873] pci_bus 0000:00: root bus resource [io  0x0000-0xffff] (bus address [0x68001000-0x68010fff])
+[    3.349376] pci_bus 0000:00: root bus resource [mem 0x68011000-0x6fffffff]
+[    3.356263] pci_bus 0000:00: scanning bus
+[    3.356333] pci 0000:00:00.0: [104c:b010] type 01 class 0x060400 PCIe Root Port
+[    3.363662] pci 0000:00:00.0: BAR 0 [mem 0x00000000-0xfffffffff 64bit pref]
+[    3.370653] pci 0000:00:00.0: PCI bridge to [bus 00]
+[    3.375627] pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+[    3.381752] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[    3.388560] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+[    3.396419] pci 0000:00:00.0: supports D1
+[    3.400436] pci 0000:00:00.0: PME# supported from D0 D1 D3hot
+[    3.406196] pci 0000:00:00.0: PME# disabled
+[    3.406964] pci 0000:00:00.0: vgaarb: pci_notify
+[    3.409730] pci_bus 0000:00: fixups for bus
+[    3.409758] pci 0000:00:00.0: scanning [bus 00-00] behind bridge, pass 0
+[    3.409772] pci 0000:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+[    3.417855] pci 0000:00:00.0: scanning [bus 00-00] behind bridge, pass 1
+[    3.418242] pci_bus 0000:01: scanning bus
+[    3.418459] pci_bus 0000:01: fixups for bus
+[    3.418469] pci_bus 0000:01: bus scan returning with max=01
+[    3.418482] pci_bus 0000:01: busn_res: [bus 01-ff] end is updated to 01
+[    3.425203] pci_bus 0000:00: bus scan returning with max=01
+[    3.425259] pci 0000:00:00.0: BAR 0 [mem size 0x1000000000 64bit pref]: can't assign; no space
+[    3.433911] pci 0000:00:00.0: BAR 0 [mem size 0x1000000000 64bit pref]: failed to assign
+[    3.442036] pci 0000:00:00.0: BAR 0 [mem size 0x1000000000 64bit pref]: can't assign; no space
+[    3.450658] pci 0000:00:00.0: BAR 0 [mem size 0x1000000000 64bit pref]: failed to assign
+[    3.458784] pci 0000:00:00.0: PCI bridge to [bus 01]
+[    3.463778] pci_bus 0000:00: Some PCI device resources are unassigned, try booting with pci=realloc
+[    3.472831] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    3.478408] pci_bus 0000:00: resource 5 [mem 0x68011000-0x6fffffff]
+[    3.484917] pcieport 0000:00:00.0: vgaarb: pci_notify
+[    3.485014] pcieport 0000:00:00.0: of_irq_parse_pci: failed with rc=-22
+[    3.491648] pcieport 0000:00:00.0: assign IRQ: got 0
+[    3.491689] pcieport 0000:00:00.0: enabling bus mastering
+[    3.493031] pcieport 0000:00:00.0: PME: Signaling with IRQ 505
+[    3.500590] pcieport 0000:00:00.0: AER: enabled with IRQ 505
+[    3.506784] pcieport 0000:00:00.0: bwctrl: enabled with IRQ 505
+[    3.506856] pcieport 0000:00:00.0: save config 0x00: 0xb010104c
+[    3.506869] pcieport 0000:00:00.0: save config 0x04: 0x00100404
+[    3.506880] pcieport 0000:00:00.0: save config 0x08: 0x06040000
+[    3.506891] pcieport 0000:00:00.0: save config 0x0c: 0x00010000
+[    3.506902] pcieport 0000:00:00.0: save config 0x10: 0x0000000c
+[    3.506912] pcieport 0000:00:00.0: save config 0x14: 0x00000000
+[    3.506923] pcieport 0000:00:00.0: save config 0x18: 0x00010100
+[    3.506933] pcieport 0000:00:00.0: save config 0x1c: 0x000001f1
+[    3.506944] pcieport 0000:00:00.0: save config 0x20: 0x0000fff0
+[    3.506954] pcieport 0000:00:00.0: save config 0x24: 0x0001fff1
+[    3.506965] pcieport 0000:00:00.0: save config 0x28: 0x00000000
+[    3.506975] pcieport 0000:00:00.0: save config 0x2c: 0x00000000
+[    3.506985] pcieport 0000:00:00.0: save config 0x30: 0x00000000
+[    3.506996] pcieport 0000:00:00.0: save config 0x34: 0x00000080
+[    3.507006] pcieport 0000:00:00.0: save config 0x38: 0x00000000
+[    3.507016] pcieport 0000:00:00.0: save config 0x3c: 0x00020100
+[    3.507151] pcieport 0000:00:00.0: vgaarb: pci_notify
+[    3.511847] clk: Disabling unused clocks
+[    3.516719] mmc1: CQHCI version 5.10
+[    3.539771] PM: genpd: Disabling unused power domains
+[    3.545113] ALSA device list:
+[    3.548087]   No soundcards found.
+[    3.552263] check access for rdinit=/init failed: -2, ignoring
+[    3.560222] mmc1: SDHCI controller on fa00000.mmc [fa00000.mmc] using ADMA 64-bit
+[    3.568558] Waiting for root device PARTUUID=3a4a99a8-02...
+[    3.628222] pcieport 0000:00:00.0: save config 0x00: 0xb010104c
+[    3.628260] pcieport 0000:00:00.0: save config 0x04: 0x00100404
+[    3.628272] pcieport 0000:00:00.0: save config 0x08: 0x06040000
+[    3.628282] pcieport 0000:00:00.0: save config 0x0c: 0x00010000
+[    3.628293] pcieport 0000:00:00.0: save config 0x10: 0x0000000c
+[    3.628303] pcieport 0000:00:00.0: save config 0x14: 0x00000000
+[    3.628314] pcieport 0000:00:00.0: save config 0x18: 0x00010100
+[    3.628324] pcieport 0000:00:00.0: save config 0x1c: 0x000001f1
+[    3.628335] pcieport 0000:00:00.0: save config 0x20: 0x0000fff0
+[    3.628345] pcieport 0000:00:00.0: save config 0x24: 0x0001fff1
+[    3.628356] pcieport 0000:00:00.0: save config 0x28: 0x00000000
+[    3.628366] pcieport 0000:00:00.0: save config 0x2c: 0x00000000
+[    3.628377] pcieport 0000:00:00.0: save config 0x30: 0x00000000
+[    3.628387] pcieport 0000:00:00.0: save config 0x34: 0x00000080
+[    3.628397] pcieport 0000:00:00.0: save config 0x38: 0x00000000
+[    3.628407] pcieport 0000:00:00.0: save config 0x3c: 0x00020100
+[    3.628481] pcieport 0000:00:00.0: PME# enabled
+[    3.633758] mmc1: new UHS-I speed SDR104 SDHC card at address aaaa
+[    3.642255] mmcblk1: mmc1:aaaa SC16G 14.8 GiB
+[    3.655216]  mmcblk1: p1 p2
+[    3.684868] EXT4-fs (mmcblk1p2): warning: mounting fs with errors, running e2fsck is recommended
+[    3.713997] EXT4-fs (mmcblk1p2): mounted filesystem 482488fc-c61a-4b7b-8f77-2c97692c462f r/w with ordered data mode. Quota mode: none.
+[    3.726345] VFS: Mounted root (ext4 filesystem) on device 179:98.
+[    3.736624] devtmpfs: mounted
+[    3.755338] Freeing unused kernel memory: 6080K
+[    3.760353] Run /sbin/init as init process
+[    3.765449]   with arguments:
+[    3.765476]     /sbin/init
+[    3.765484]     +p
+[    3.765491]   with environment:
+[    3.765497]     HOME=/
+[    3.765503]     TERM=linux
+[    3.955844] systemd[1]: System time before build time, advancing clock.
+[    4.326618] NET: Registered PF_INET6 protocol family
+[    4.335695] Segment Routing with IPv6
+[    4.339658] In-situ OAM (IOAM) with IPv6
+[    4.417063] systemd[1]: systemd 250.5+ running in system mode (+PAM -AUDIT -SELINUX -APPARMOR +IMA -SMACK +SECCOMP -GCRYPT -GNUTLS -OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 -IDN -IPTC +KMOD -LIBCRYPTSETUP +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QRENCODE -BZIP2 -LZ4 -XZ -ZLIB +ZSTD -BPF_FRAMEWORK +XKBCOMMON +UTMP +SYSVINIT default-hierarchy=hybrid)
+[    4.449448] systemd[1]: Detected architecture arm64.
+[    4.457836] /proc/cgroups lists only v1 controllers, use cgroup.controllers of root cgroup for v2 info
+[    4.505996] systemd[1]: Hostname set to <am64xx-evm>.
+[    4.747646] systemd-sysv-generator[99]: SysV service '/etc/init.d/telnetd' lacks a native systemd unit file. Automatically generating a unit file for compatibility. Please update package to include a native systemd unit file, in order to make it more safe and robust.
+[    4.772503] systemd-sysv-generator[99]: SysV service '/etc/init.d/inetd.busybox' lacks a native systemd unit file. Automatically generating a unit file for compatibility. Please update package to include a native systemd unit file, in order to make it more safe and robust.
+[    4.805422] systemd-sysv-generator[99]: SysV service '/etc/init.d/docker.init' lacks a native systemd unit file. Automatically generating a unit file for compatibility. Please update package to include a native systemd unit file, in order to make it more safe and robust.
+[    4.833754] systemd-sysv-generator[99]: SysV service '/etc/init.d/netopeer2-server' lacks a native systemd unit file. Automatically generating a unit file for compatibility. Please update package to include a native systemd unit file, in order to make it more safe and robust.
+[    4.880597] systemd-sysv-generator[99]: SysV service '/etc/init.d/resize_rootfs.sh' lacks a native systemd unit file. Automatically generating a unit file for compatibility. Please update package to include a native systemd unit file, in order to make it more safe and robust.
+[    4.906453] systemd-sysv-generator[99]: SysV service '/etc/init.d/sysrepo' lacks a native systemd unit file. Automatically generating a unit file for compatibility. Please update package to include a native systemd unit file, in order to make it more safe and robust.
+[    4.930682] systemd-sysv-generator[99]: SysV service '/etc/init.d/thermal-zone-init' lacks a native systemd unit file. Automatically generating a unit file for compatibility. Please update package to include a native systemd unit file, in order to make it more safe and robust.
+[    4.957822] systemd-sysv-generator[99]: SysV service '/etc/init.d/netperf' lacks a native systemd unit file. Automatically generating a unit file for compatibility. Please update package to include a native systemd unit file, in order to make it more safe and robust.
+[    4.982462] systemd-sysv-generator[99]: SysV service '/etc/init.d/dropbear' lacks a native systemd unit file. Automatically generating a unit file for compatibility. Please update package to include a native systemd unit file, in order to make it more safe and robust.
+[    5.347815] systemd[1]: /lib/systemd/system/startwlansta.service:7: Unknown key name 'After' in section 'Service', ignoring.
+[    5.363167] systemd[1]: /lib/systemd/system/startwlanap.service:7: Unknown key name 'After' in section 'Service', ignoring.
+[    5.433545] systemd[1]: Configuration file /etc/systemd/system/ftrace-stop.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+[    5.458214] systemd[1]: /lib/systemd/system/bt-enable.service:9: Standard output type syslog is obsolete, automatically updating to journal. Please update your unit file, and consider removing the setting altogether.
+[    5.559837] systemd[1]: /etc/systemd/system/sync-clocks.service:11: Standard output type syslog is obsolete, automatically updating to journal. Please update your unit file, and consider removing the setting altogether.
+[    5.669309] systemd[1]: Queued start job for default target Graphical Interface.
+[    5.773552] systemd[1]: Created slice Slice /system/getty.
+[    5.798946] systemd[1]: Created slice Slice /system/modprobe.
+[    5.822968] systemd[1]: Created slice Slice /system/serial-getty.
+[    5.846115] systemd[1]: Created slice User and Session Slice.
+[    5.865385] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[    5.885321] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[    5.905089] systemd[1]: Reached target Path Units.
+[    5.916643] systemd[1]: Reached target Remote File Systems.
+[    5.936659] systemd[1]: Reached target Slice Units.
+[    5.948648] systemd[1]: Reached target Swaps.
+[    6.018552] systemd[1]: Listening on RPCbind Server Activation Socket.
+[    6.036742] systemd[1]: Reached target RPC Port Mapper.
+[    6.067997] systemd[1]: Listening on Process Core Dump Socket.
+[    6.085433] systemd[1]: Listening on initctl Compatibility Named Pipe.
+[    6.106310] systemd[1]: Listening on Journal Audit Socket.
+[    6.126210] systemd[1]: Listening on Journal Socket (/dev/log).
+[    6.146192] systemd[1]: Listening on Journal Socket.
+[    6.166241] systemd[1]: Listening on Network Service Netlink Socket.
+[    6.186319] systemd[1]: Listening on udev Control Socket.
+[    6.205705] systemd[1]: Listening on udev Kernel Socket.
+[    6.225980] systemd[1]: Listening on User Database Manager Socket.
+[    6.277531] systemd[1]: Mounting Huge Pages File System...
+[    6.317552] systemd[1]: Mounting POSIX Message Queue File System...
+[    6.352877] systemd[1]: Mounting Kernel Debug File System...
+[    6.384548] systemd[1]: Mounting Kernel Trace File System...
+[    6.411933] systemd[1]: Mounting Temporary Directory /tmp...
+[    6.442531] systemd[1]: Starting Create List of Static Device Nodes...
+[    6.482085] systemd[1]: Starting Load Kernel Module configfs...
+[    6.514504] systemd[1]: Starting Load Kernel Module drm...
+[    6.554662] systemd[1]: Starting Load Kernel Module fuse...
+[    6.593793] systemd[1]: Starting RPC Bind...
+[    6.609179] systemd[1]: File System Check on Root Device was skipped because of a failed condition check (ConditionPathIsReadWrite=!/).
+[    6.662422] systemd[1]: Starting Journal Service...
+[    6.774398] systemd[1]: Starting Load Kernel Modules...
+[    6.807289] fuse: init (API version 7.45)
+[    6.829474] systemd[1]: Starting Generate network units from Kernel command line...
+[    6.898586] systemd[1]: Starting Remount Root and Kernel File Systems...
+[    6.962445] systemd[1]: Starting Coldplug All udev Devices...
+[    7.015932] EXT4-fs (mmcblk1p2): re-mounted 482488fc-c61a-4b7b-8f77-2c97692c462f.
+[    7.046902] systemd[1]: Started RPC Bind.
+[    7.070595] systemd[1]: Mounted Huge Pages File System.
+[    7.090821] systemd[1]: Mounted POSIX Message Queue File System.
+[    7.114236] systemd[1]: Mounted Kernel Debug File System.
+[    7.138611] systemd[1]: Mounted Kernel Trace File System.
+[    7.162441] systemd[1]: Mounted Temporary Directory /tmp.
+[    7.192344] systemd[1]: Finished Create List of Static Device Nodes.
+[    7.215871] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    7.231163] systemd[1]: Finished Load Kernel Module configfs.
+[    7.259372] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    7.272968] systemd[1]: Finished Load Kernel Module drm.
+[    7.298120] systemd[1]: Started Journal Service.
+[    7.589317] systemd-journald[115]: Received client request to flush runtime journal.
+[    7.862268] audit: type=1334 audit(1651167748.904:2): prog-id=5 op=LOAD
+[    7.872915] audit: type=1334 audit(1651167748.912:3): prog-id=6 op=LOAD
+[   10.486717] audit: type=1334 audit(1651687599.304:4): prog-id=7 op=LOAD
+[   10.508677] audit: type=1334 audit(1651687599.324:5): prog-id=8 op=LOAD
+[   10.970760] omap-mailbox 29020000.mailbox: omap mailbox rev 0x66fc9100
+[   11.059864] omap-mailbox 29040000.mailbox: omap mailbox rev 0x66fc9100
+[   11.069769] omap-mailbox 29060000.mailbox: omap mailbox rev 0x66fc9100
+[   11.102712] CAN device driver interface
+[   11.131238] at24 0-0050: supply vcc not found, using dummy regulator
+[   11.156903] FAT-fs (mmcblk1p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[   11.468115] at24 0-0050: 131072 byte 24c1024 EEPROM, writable, 1 bytes/write
+[   11.991823] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[   12.045873] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[   12.047214] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[   12.135990] davinci_mdio 300b2400.mdio: Configuring MDIO in manual mode
+[   12.189196] davinci_mdio 300b2400.mdio: davinci mdio revision 1.7, bus freq 1000000
+[   12.332736] k3-m4-rproc 5000000.m4fss: assigned reserved memory node m4f-dma-memory@a4000000
+[   12.349583] platform 78000000.r5f: configured R5F for remoteproc mode
+[   12.374051] platform 78000000.r5f: assigned reserved memory node r5f-dma-memory@a0000000
+[   12.390924] k3-m4-rproc 5000000.m4fss: configured M4F for remoteproc mode
+[   12.399630] remoteproc remoteproc0: 78000000.r5f is available
+[   12.443558] platform 78200000.r5f: configured R5F for remoteproc mode
+[   12.463110] davinci_mdio 300b2400.mdio: phy[15]: device 300b2400.mdio:0f, driver TI DP83869
+[   12.471945] remoteproc remoteproc2: 5000000.m4fss is available
+[   12.483646] remoteproc remoteproc0: powering up 78000000.r5f
+[   12.492701] remoteproc remoteproc0: Booting fw image am64-main-r5f0_0-fw, size 86352
+[   12.506631] platform 78200000.r5f: assigned reserved memory node r5f-dma-memory@a1000000
+[   12.551134] rproc-virtio rproc-virtio.0.auto: assigned reserved memory node r5f-dma-memory@a0000000
+[   12.563895] virtio_rpmsg_bus virtio0: rpmsg host is online
+[   12.564624] virtio_rpmsg_bus virtio0: creating channel rpmsg_chrdev addr 0xe
+[   12.572500] rproc-virtio rproc-virtio.0.auto: registered virtio0 (type 7)
+[   12.587383] remoteproc remoteproc2: powering up 5000000.m4fss
+[   12.588409] remoteproc remoteproc0: remote processor 78000000.r5f is now up
+[   12.599737] remoteproc remoteproc2: Booting fw image am64-mcu-m4f0_0-fw, size 86084
+[   12.624546] remoteproc remoteproc1: 78200000.r5f is available
+[   12.634822] rproc-virtio rproc-virtio.1.auto: assigned reserved memory node m4f-dma-memory@a4000000
+[   12.653974] virtio_rpmsg_bus virtio1: creating channel ti.ipc4.ping-pong addr 0xd
+[   12.662293] virtio_rpmsg_bus virtio1: creating channel rpmsg_chrdev addr 0xe
+[   12.672283] virtio_rpmsg_bus virtio1: rpmsg host is online
+[   12.680691] rproc-virtio rproc-virtio.1.auto: registered virtio1 (type 7)
+[   12.689275] remoteproc remoteproc1: powering up 78200000.r5f
+[   12.692340] remoteproc remoteproc2: remote processor 5000000.m4fss is now up
+[   12.700533] remoteproc remoteproc1: Booting fw image am64-main-r5f0_1-fw, size 141772
+[   12.848118] platform 78400000.r5f: configured R5F for remoteproc mode
+[   12.856841] rproc-virtio rproc-virtio.2.auto: assigned reserved memory node r5f-dma-memory@a1000000
+[   12.907132] platform 78400000.r5f: assigned reserved memory node r5f-dma-memory@a2000000
+[   12.916012] virtio_rpmsg_bus virtio2: rpmsg host is online
+[   12.916476] virtio_rpmsg_bus virtio2: creating channel rpmsg_chrdev addr 0xe
+[   12.934645] rproc-virtio rproc-virtio.2.auto: registered virtio2 (type 7)
+[   12.946506] remoteproc remoteproc3: 78400000.r5f is available
+[   12.948398] remoteproc remoteproc1: remote processor 78200000.r5f is now up
+[   12.984417] platform 78600000.r5f: configured R5F for remoteproc mode
+[   12.999408] am65-cpsw-nuss 8000000.ethernet eth0: PHY [8000f00.mdio:00] driver [TI DP83867] (irq=POLL)
+[   13.011504] remoteproc remoteproc3: powering up 78400000.r5f
+[   13.020874] am65-cpsw-nuss 8000000.ethernet eth0: configuring for phy/rgmii-rxid link mode
+[   13.030021] remoteproc remoteproc3: Booting fw image am64-main-r5f1_0-fw, size 93260
+[   13.040283] rproc-virtio rproc-virtio.3.auto: assigned reserved memory node r5f-dma-memory@a2000000
+[   13.050126] platform 78600000.r5f: assigned reserved memory node r5f-dma-memory@a3000000
+[   13.064730] virtio_rpmsg_bus virtio3: rpmsg host is online
+[   13.065691] virtio_rpmsg_bus virtio3: creating channel rpmsg_chrdev addr 0xe
+[   13.072519] rproc-virtio rproc-virtio.3.auto: registered virtio3 (type 7)
+[   13.100599] remoteproc remoteproc3: remote processor 78400000.r5f is now up
+[   13.136270] remoteproc remoteproc4: 78600000.r5f is available
+[   13.152844] remoteproc remoteproc4: powering up 78600000.r5f
+[   13.159377] remoteproc remoteproc4: Booting fw image am64-main-r5f1_1-fw, size 91520
+[   13.172451] rproc-virtio rproc-virtio.4.auto: assigned reserved memory node r5f-dma-memory@a3000000
+[   13.184086] virtio_rpmsg_bus virtio4: rpmsg host is online
+[   13.189881] virtio_rpmsg_bus virtio4: creating channel rpmsg_chrdev addr 0xe
+[   13.197952] rproc-virtio rproc-virtio.4.auto: registered virtio4 (type 7)
+[   13.205052] remoteproc remoteproc4: remote processor 78600000.r5f is now up
+[   13.337067] m_can_platform 20701000.can: m_can device registered (irq=511, version=32)
+[   13.394283] m_can_platform 20711000.can: m_can device registered (irq=512, version=32)
+[   13.592488] remoteproc remoteproc5: 3000a000.txpru is available
+[   13.628493] gpio-mux mux-controller: 2-way mux-controller registered
+[   13.772727] remoteproc remoteproc6: 3000c000.txpru is available
+[   13.974495] remoteproc remoteproc7: 3008a000.txpru is available
+[   14.159173] remoteproc remoteproc8: 3008c000.txpru is available
+[   15.817301] audit: type=1334 audit(1651687604.636:6): prog-id=9 op=LOAD
+[   15.830404] audit: type=1334 audit(1651687604.644:7): prog-id=10 op=LOAD
+[   18.450927] audit: type=1006 audit(1651687607.268:8): pid=393 uid=0 subj=kernel old-auid=4294967295 auid=1000 tty=(none) old-ses=4294967295 ses=1 res=1
+[   18.464901] audit: type=1300 audit(1651687607.268:8): arch=c00000b7 syscall=64 success=yes exit=4 a0=8 a1=ffffd68daa48 a2=4 a3=ffff97749020 items=0 ppid=1 pid=393 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=1 comm="(systemd)" exe="/lib/systemd/systemd" subj=kernel key=(null)
+[   18.495522] audit: type=1327 audit(1651687607.268:8): proctitle="(systemd)"
+[   19.953896] audit: type=1006 audit(1651687608.772:9): pid=308 uid=0 subj=kernel old-auid=4294967295 auid=1000 tty=tty7 old-ses=4294967295 ses=2 res=1
+[   19.970236] audit: type=1300 audit(1651687608.772:9): arch=c00000b7 syscall=64 success=yes exit=4 a0=8 a1=ffffd68daa48 a2=4 a3=ffff97749020 items=0 ppid=1 pid=308 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=tty7 ses=2 comm="(weston)" exe="/lib/systemd/systemd" subj=kernel key=(null)
+[   20.013930] audit: type=1327 audit(1651687608.772:9): proctitle="(weston)"
+[   20.861419] remoteproc remoteproc9: 30004000.rtu is available
+[   20.881773] remoteproc remoteproc10: 300b4000.pru is available
+[   21.137340] remoteproc remoteproc11: 30084000.rtu is available
+[   21.309707] remoteproc remoteproc12: 30038000.pru is available
+[   21.416615] remoteproc remoteproc13: 30006000.rtu is available
+[   21.486406] remoteproc remoteproc14: 300b8000.pru is available
+[   21.518153] remoteproc remoteproc15: 30086000.rtu is available
+[   21.533407] remoteproc remoteproc16: 30034000.pru is available
+[   21.620636] TI DP83869 300b2400.mdio:0f: attached PHY driver (mii_bus:phy_addr=300b2400.mdio:0f, irq=POLL)
+[   21.672711] icssg-prueth icssg1-eth: TI PRU ethernet driver initialized: single EMAC mode
+[   22.548988] remoteproc remoteproc10: powering up 300b4000.pru
+[   22.566494] remoteproc remoteproc10: Direct firmware load for ti-pruss/am64x-sr2-pru0-prueth-fw.elf failed with error -2
+[   22.581535] remoteproc remoteproc10: request_firmware failed: -2
+[   22.591999] icssg-prueth icssg1-eth: failed to boot PRU0: -2
+[   36.689167] audit: type=1006 audit(1651687625.508:10): pid=544 uid=0 subj=kernel old-auid=4294967295 auid=0 tty=(none) old-ses=4294967295 ses=3 res=1
+[   36.704854] audit: type=1300 audit(1651687625.508:10): arch=c00000b7 syscall=64 success=yes exit=1 a0=8 a1=ffffd68daa48 a2=1 a3=ffff97749020 items=0 ppid=1 pid=544 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=3 comm="(systemd)" exe="/lib/systemd/systemd" subj=kernel key=(null)
+[   36.733279] audit: type=1327 audit(1651687625.508:10): proctitle="(systemd)"
+[   36.751580] audit: type=1334 audit(1651687625.568:11): prog-id=11 op=LOAD
+[   36.759940] audit: type=1300 audit(1651687625.568:11): arch=c00000b7 syscall=280 success=yes exit=8 a0=5 a1=fffff863c7c0 a2=78 a3=0 items=0 ppid=1 pid=544 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=3 comm="systemd" exe="/lib/systemd/systemd" subj=kernel key=(null)
+[   36.789800] audit: type=1327 audit(1651687625.568:11): proctitle="(systemd)"
+[   36.798266] audit: type=1334 audit(1651687625.568:12): prog-id=11 op=UNLOAD
+[   36.806776] audit: type=1300 audit(1651687625.568:12): arch=c00000b7 syscall=57 success=yes exit=0 a0=8 a1=ffff973aa020 a2=0 a3=ffff973aa7e0 items=0 ppid=1 pid=544 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=3 comm="systemd" exe="/lib/systemd/systemd" subj=kernel key=(null)
+[   36.835414] audit: type=1327 audit(1651687625.568:12): proctitle="(systemd)"
+[   36.844123] audit: type=1334 audit(1651687625.568:13): prog-id=12 op=LOAD
+[  216.828932] pci_bus 0000:00: scanning bus
+[  216.843671] pcieport 0000:00:00.0: restore config 0x2c: 0x00000000 -> 0x00000000
+[  216.843712] pcieport 0000:00:00.0: restore config 0x28: 0x00000000 -> 0x00000000
+[  216.843725] pcieport 0000:00:00.0: restore config 0x24: 0x0001fff1 -> 0x0001fff1
+[  216.843797] pcieport 0000:00:00.0: PME# disabled
+[  216.843830] pcieport 0000:00:00.0: scanning [bus 01-01] behind bridge, pass 0
+[  216.843849] pci_bus 0000:01: scanning bus
+[  216.843976] pci 0000:01:00.0: [104c:b010] type 00 class 0xff0000 PCIe Endpoint
+[  216.851374] pci 0000:01:00.0: BAR 0 [mem 0x00000000-0x0000ffff]
+[  216.857423] pci 0000:01:00.0: BAR 1 [mem 0x00000000-0x000001ff]
+[  216.863461] pci 0000:01:00.0: BAR 2 [mem 0x00000000-0x000003ff]
+[  216.869420] pci 0000:01:00.0: BAR 3 [mem 0x00000000-0x00003fff]
+[  216.875414] pci 0000:01:00.0: BAR 4 [mem 0x00000000-0x0001ffff]
+[  216.881371] pci 0000:01:00.0: BAR 5 [mem 0x00000000-0x000fffff]
+[  216.887721] pci 0000:01:00.0: supports D1
+[  216.891772] pci 0000:01:00.0: PME# supported from D0 D1 D3hot
+[  216.897568] pci 0000:01:00.0: PME# disabled
+[  216.898593] pci 0000:01:00.0: vgaarb: pci_notify
+[  216.904476] pci 0000:01:00.0: ASPM: DT platform, enabling L0s-up L0s-dw L1 ASPM-L1.1 ASPM-L1.2 PCI-PM-L1.1 PCI-PM-L1.2
+[  216.921756] pci 0000:01:00.0: ASPM: DT platform, enabling ClockPM
+[  216.930260] pci_bus 0000:01: bus scan returning with max=01
+[  216.930319] pcieport 0000:00:00.0: scanning [bus 01-01] behind bridge, pass 1
+[  216.930337] pci_bus 0000:00: bus scan returning with max=01
+[  216.930408] pcieport 0000:00:00.0: bridge window [mem 0x68100000-0x682fffff]: assigned
+[  216.938829] pci 0000:01:00.0: BAR 5 [mem 0x68100000-0x681fffff]: assigned
+[  216.946958] pci 0000:01:00.0: BAR 4 [mem 0x68200000-0x6821ffff]: assigned
+[  216.955767] pci 0000:01:00.0: BAR 0 [mem 0x68220000-0x6822ffff]: assigned
+[  216.967997] pci 0000:01:00.0: BAR 3 [mem 0x68230000-0x68233fff]: assigned
+[  216.978114] pci 0000:01:00.0: BAR 2 [mem 0x68234000-0x682343ff]: assigned
+[  216.989851] pci 0000:01:00.0: BAR 1 [mem 0x68234400-0x682345ff]: assigned
+[  216.999638] pci-endpoint-test 0000:01:00.0: vgaarb: pci_notify
+[  216.999776] pcieport 0000:00:00.0: of_irq_parse_pci: failed with rc=-22
+[  217.008438] pci-endpoint-test 0000:01:00.0: assign IRQ: got 0
+[  217.008541] pci-endpoint-test 0000:01:00.0: enabling device (0000 -> 0002)
+[  217.021359] pci-endpoint-test 0000:01:00.0: enabling bus mastering
+[  217.023250] pci-endpoint-test 0000:01:00.0: vgaarb: pci_notify
+[  316.552154] EXT4-fs (mmcblk1p2): error count since last fsck: 2
+[  316.558142] EXT4-fs (mmcblk1p2): initial error at time 1749196955: ext4_lookup:1856: inode 91561
+[  316.566969] EXT4-fs (mmcblk1p2): last error at time 1749207655: ext4_lookup:1856: inode 91561
+root@am64xx-evm:~#
+root@am64xx-evm:~# cat /proc/iomem
+000f4000-000f42cf : pinctrl-single
+00600000-006000ff : 600000.gpio gpio@600000
+00601000-006010ff : 601000.gpio gpio@601000
+00b00000-00b003ff : b00000.temperature-sensor temperature-sensor@b00000
+00b01000-00b013ff : b00000.temperature-sensor temperature-sensor@b00000
+01800000-0180ffff : GICD
+01840000-018fffff : GICR
+02400000-024003ff : 2400000.timer timer@2400000
+02410000-024103ff : 2410000.timer timer@2410000
+02420000-024203ff : 2420000.timer timer@2420000
+02430000-024303ff : 2430000.timer timer@2430000
+02440000-024403ff : 2440000.timer timer@2440000
+02450000-024503ff : 2450000.timer timer@2450000
+02460000-024603ff : 2460000.timer timer@2460000
+02470000-024703ff : 2470000.timer timer@2470000
+02800000-0280001f : serial
+02810000-0281001f : serial
+04084000-04084083 : pinctrl-single
+05000000-0502ffff : 5000000.m4fss
+05040000-0504ffff : 5000000.m4fss
+08000000-081fffff : 8000000.ethernet cpsw_nuss
+0d000000-0d7fffff : f102000.pcie reg
+0e000000-0e0000ff : e000000.watchdog watchdog@e000000
+0e010000-0e0100ff : e010000.watchdog watchdog@e010000
+0f000000-0f00ffff : f000000.serdes torrent_phy
+0f100000-0f1003ff : f102000.pcie user_cfg
+0f102000-0f102fff : f102000.pcie intd_cfg
+0f400000-0f40ffff : f400000.usb otg
+0f420000-0f42ffff : f400000.usb dev
+0f900000-0f9000ff : f900000.cdns-usb cdns-usb@f900000
+0fa00000-0fa0025f : fa00000.mmc mmc@fa00000
+0fa08000-0fa08133 : fa00000.mmc mmc@fa00000
+0fa10000-0fa1025f : fa10000.mmc mmc@fa10000
+0fa18000-0fa18133 : fa10000.mmc mmc@fa10000
+0fc40000-0fc400ff : fc40000.spi spi@fc40000
+20000000-200000ff : 20000000.i2c i2c@20000000
+20010000-200100ff : 20010000.i2c i2c@20010000
+20100000-201003ff : 20100000.spi spi@20100000
+20701000-207011ff : 20701000.can m_can
+20711000-207111ff : 20711000.can m_can
+23100000-2310005f : 23100000.pwm pwm@23100000
+29020000-290201ff : 29020000.mailbox mailbox@29020000
+29040000-290401ff : 29040000.mailbox mailbox@29040000
+29060000-290601ff : 29060000.mailbox mailbox@29060000
+2a000000-2a000fff : 2a000000.spinlock spinlock@2a000000
+30004000-30005fff : 30004000.rtu iram
+30006000-30007fff : 30006000.rtu iram
+3000a000-3000b7ff : 3000a000.txpru iram
+3000c000-3000d7ff : 3000c000.txpru iram
+30020000-30021fff : 30020000.interrupt-controller interrupt-controller@20000
+30022000-300220ff : 30034000.pru control
+30022400-300224ff : 30034000.pru debug
+30023000-300230ff : 30004000.rtu control
+30023400-300234ff : 30004000.rtu debug
+30023800-300238ff : 30006000.rtu control
+30023c00-30023cff : 30006000.rtu debug
+30024000-300240ff : 30038000.pru control
+30024400-300244ff : 30038000.pru debug
+30025000-300250ff : 3000a000.txpru control
+30025400-300254ff : 3000a000.txpru debug
+30025800-300258ff : 3000c000.txpru control
+30025c00-30025cff : 3000c000.txpru debug
+3002e000-3002efff : 3002e000.iep iep@2e000
+3002f000-3002ffff : 3002f000.iep iep@2f000
+30034000-30036fff : 30034000.pru iram
+30038000-3003afff : 30038000.pru iram
+30084000-30085fff : 30084000.rtu iram
+30086000-30087fff : 30086000.rtu iram
+3008a000-3008b7ff : 3008a000.txpru iram
+3008c000-3008d7ff : 3008c000.txpru iram
+300a0000-300a1fff : 300a0000.interrupt-controller interrupt-controller@20000
+300a2000-300a20ff : 300b4000.pru control
+300a2400-300a24ff : 300b4000.pru debug
+300a3000-300a30ff : 30084000.rtu control
+300a3400-300a34ff : 30084000.rtu debug
+300a3800-300a38ff : 30086000.rtu control
+300a3c00-300a3cff : 30086000.rtu debug
+300a4000-300a40ff : 300b8000.pru control
+300a4400-300a44ff : 300b8000.pru debug
+300a5000-300a50ff : 3008a000.txpru control
+300a5400-300a54ff : 3008a000.txpru debug
+300a5800-300a58ff : 3008c000.txpru control
+300a5c00-300a5cff : 3008c000.txpru debug
+300ae000-300aefff : 300ae000.iep iep@2e000
+300af000-300affff : 300af000.iep iep@2f000
+300b4000-300b7fff : 300b4000.pru iram
+300b8000-300bbfff : 300b8000.pru iram
+39000000-390003ff : 39000000.cpts cpts
+40900000-409011ff : 40900000.crypto crypto@40900000
+43000014-43000017 : 43000014.chipid chipid@14
+43004080-43004083 : 43004080.mux-controller mux-controller@4080
+43004130-43004133 : 43004130.clock-controller clock-controller@4130
+44043000-44043fdf : 44043000.system-controller debug_messages
+48000000-480fffff : 48000000.interrupt-controller interrupt-controller@48000000
+485c0000-485c00ff : 485c0000.dma-controller gcfg
+485c0100-485c01ff : 485c0100.dma-controller gcfg
+4a400000-4a47ffff : 4d000000.mailbox scfg
+4a600000-4a67ffff : 4d000000.mailbox rt
+4a800000-4a81ffff : 485c0000.dma-controller rchanrt
+4a820000-4a83ffff : 485c0100.dma-controller rchanrt
+4aa00000-4aa3ffff : 485c0000.dma-controller tchanrt
+4aa40000-4aa5ffff : 485c0100.dma-controller tchanrt
+4b800000-4bbfffff : 485c0000.dma-controller ringrt
+4bc00000-4bcfffff : 485c0100.dma-controller ringrt
+4c000000-4c01ffff : 485c0100.dma-controller bchanrt
+4d000000-4d07ffff : 4d000000.mailbox target_data
+68000000-68000fff : f102000.pcie cfg
+68011000-6fffffff : pcie@f102000
+  68100000-682fffff : PCI Bus 0000:01
+    68100000-681fffff : 0000:01:00.0
+      68100000-681fffff : pci-endpoint-test
+    68200000-6821ffff : 0000:01:00.0
+      68200000-6821ffff : pci-endpoint-test
+    68220000-6822ffff : 0000:01:00.0
+      68220000-6822ffff : pci-endpoint-test
+    68230000-68233fff : 0000:01:00.0
+      68230000-68233fff : pci-endpoint-test
+    68234000-682343ff : 0000:01:00.0
+      68234000-682343ff : pci-endpoint-test
+    68234400-682345ff : 0000:01:00.0
+      68234400-682345ff : pci-endpoint-test
+70000000-701fffff : 70000000.sram sram@70000000
+78000000-7800ffff : 78000000.r5f
+78100000-7810ffff : 78000000.r5f
+78200000-78207fff : 78200000.r5f
+78300000-78307fff : 78200000.r5f
+78400000-7840ffff : 78400000.r5f
+78500000-7850ffff : 78400000.r5f
+78600000-78607fff : 78600000.r5f
+78700000-78707fff : 78600000.r5f
+80000000-9e7fffff : System RAM
+  82000000-8358ffff : Kernel code
+  83590000-83b7ffff : reserved
+  83b80000-8414ffff : Kernel data
+  87fff000-87ffffff : reserved
+  8feed000-8fefcfff : reserved
+9e800000-a57fffff : reserved
+a5800000-ffffffff : System RAM
+  fb400000-ff9fffff : reserved
+  ffa8b000-ffaa0fff : reserved
+  ffaa1000-ffba1fff : reserved
+  ffba2000-ffbdffff : reserved
+  ffbe2000-ffbe4fff : reserved
+  ffbe5000-ffbf5fff : reserved
+  ffbf6000-ffffffff : reserved
+500000000-5ffffffff : fc40000.spi spi@fc40000
+root@am64xx-evm:~#
